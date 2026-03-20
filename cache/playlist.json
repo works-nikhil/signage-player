@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "device_id": "e6cf5650-d95e-41cf-ae64-1831066ea3b2",
+  "last_seen_at": "2026-03-20T14:15:06.704+00:00",
+  "playlist": {
+    "id": "f944a4a6-286d-4733-9ae0-2ab029d03440",
+    "name": "Office Playlist - Test",
+    "updated_at": "2026-03-20T14:14:55.720606+00:00"
+  },
+  "items": [
+    {
+      "id": "4af09162-9676-4f3e-819b-423be1aa7a19",
+      "sort_order": 0,
+      "duration_seconds": 10,
+      "is_active": true,
+      "language_code": null,
+      "starts_at": null,
+      "ends_at": null,
+      "asset": {
+        "id": "40ada1cd-fbb2-48ce-a4fe-188b66fad54c",
+        "bucket": "signage-assets",
+        "object_path": "1772786642908-signature.png",
+        "mime_type": "image/png",
+        "bytes": 2381,
+        "signed_url": "https://jbyuovtfjolnqzoxmllo.supabase.co/storage/v1/object/sign/signage-assets/1772786642908-signature.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNmQ2NjcyOS03NTUxLTQ5ZTYtYTllMC1mZmJjNGRiOGI3ODEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaWduYWdlLWFzc2V0cy8xNzcyNzg2NjQyOTA4LXNpZ25hdHVyZS5wbmciLCJpYXQiOjE3NzQwMTYxMDgsImV4cCI6MTc3NDAxNjQwOH0.ORJ43_i3GO1Wo651kEdnVt6-h-aZCHsF9oKWaH-BGX8",
+        "local_file": "40ada1cd-fbb2-48ce-a4fe-188b66fad54c.png",
+        "local_url": "/assets/40ada1cd-fbb2-48ce-a4fe-188b66fad54c.png"
+      }
+    },
+    {
+      "id": "7d1f5613-7474-4e86-bac9-74d4af77137c",
+      "sort_order": 0,
+      "duration_seconds": 10,
+      "is_active": true,
+      "language_code": null,
+      "starts_at": null,
+      "ends_at": null,
+      "asset": {
+        "id": "b048a008-95af-455a-afd5-fc74a0ad787d",
+        "bucket": "signage-assets",
+        "object_path": "1773835020157-APL-LAMP-003-05.png",
+        "mime_type": "image/png",
+        "bytes": 5049538,
+        "signed_url": "https://jbyuovtfjolnqzoxmllo.supabase.co/storage/v1/object/sign/signage-assets/1773835020157-APL-LAMP-003-05.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNmQ2NjcyOS03NTUxLTQ5ZTYtYTllMC1mZmJjNGRiOGI3ODEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaWduYWdlLWFzc2V0cy8xNzczODM1MDIwMTU3LUFQTC1MQU1QLTAwMy0wNS5wbmciLCJpYXQiOjE3NzQwMTYxMDgsImV4cCI6MTc3NDAxNjQwOH0.1FW4wulfElPMHALcPuLqmGfuy2eydXcB9Cvrul-CisE",
+        "local_file": "b048a008-95af-455a-afd5-fc74a0ad787d.png",
+        "local_url": "/assets/b048a008-95af-455a-afd5-fc74a0ad787d.png"
+      }
+    },
+    {
+      "id": "dcf775bb-c8c2-4531-8d5c-bbade6f611a2",
+      "sort_order": 0,
+      "duration_seconds": 30,
+      "is_active": true,
+      "language_code": null,
+      "starts_at": null,
+      "ends_at": null,
+      "asset": {
+        "id": "47acdf41-881e-4fbd-ab63-68ff83b6fe97",
+        "bucket": "signage-assets",
+        "object_path": "1774016074756-video.mp4",
+        "mime_type": "video/mp4",
+        "bytes": 3114374,
+        "signed_url": "https://jbyuovtfjolnqzoxmllo.supabase.co/storage/v1/object/sign/signage-assets/1774016074756-video.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNmQ2NjcyOS03NTUxLTQ5ZTYtYTllMC1mZmJjNGRiOGI3ODEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaWduYWdlLWFzc2V0cy8xNzc0MDE2MDc0NzU2LXZpZGVvLm1wNCIsImlhdCI6MTc3NDAxNjEwOCwiZXhwIjoxNzc0MDE2NDA4fQ.bR1sQCPLWMsiz7U9zExtMCeHRctzaTmb9U-uzOektis",
+        "local_file": "47acdf41-881e-4fbd-ab63-68ff83b6fe97.mp4",
+        "local_url": "/assets/47acdf41-881e-4fbd-ab63-68ff83b6fe97.mp4"
+      }
+    },
+    {
+      "id": "43688526-913b-4499-9316-4e814d9f4028",
+      "sort_order": 3,
+      "duration_seconds": 10,
+      "is_active": true,
+      "language_code": null,
+      "starts_at": null,
+      "ends_at": null,
+      "asset": {
+        "id": "7ec83707-36c0-40c4-8e4d-4f2f71ee00da",
+        "bucket": "signage-assets",
+        "object_path": "1772836946895-WhatsApp_Image_2026-03-05_at_8.22.02_PM.jpeg",
+        "mime_type": "image/jpeg",
+        "bytes": 333581,
+        "signed_url": "https://jbyuovtfjolnqzoxmllo.supabase.co/storage/v1/object/sign/signage-assets/1772836946895-WhatsApp_Image_2026-03-05_at_8.22.02_PM.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNmQ2NjcyOS03NTUxLTQ5ZTYtYTllMC1mZmJjNGRiOGI3ODEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaWduYWdlLWFzc2V0cy8xNzcyODM2OTQ2ODk1LVdoYXRzQXBwX0ltYWdlXzIwMjYtMDMtMDVfYXRfOC4yMi4wMl9QTS5qcGVnIiwiaWF0IjoxNzc0MDE2MTA4LCJleHAiOjE3NzQwMTY0MDh9.CdVgrhnICy83EeX11XBN8V4ATCeC29xAo0ZR7O0c95k",
+        "local_file": "7ec83707-36c0-40c4-8e4d-4f2f71ee00da.jpeg",
+        "local_url": "/assets/7ec83707-36c0-40c4-8e4d-4f2f71ee00da.jpeg"
+      }
+    }
+  ],
+  "manifest_hash": "694566a0876d55b24b5eed22b62ba74fc6629ea788ab9b098f353759e52f4477",
+  "synced_at": "2026-03-20T14:15:12.099Z"
+}

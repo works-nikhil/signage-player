@@ -1,0 +1,6 @@
+{
+    "deviceId": "e6cf5650-d95e-41cf-ae64-1831066ea3b2",
+    "heartbeatUrl": "https://digital-signage-network.vercel.app/api/device/heartbeat",
+    "pollIntervalMs": 900000,
+    "serverPort": 4000
+  }

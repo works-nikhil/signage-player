@@ -1,0 +1,12 @@
+{
+    "name": "signage-player",
+    "version": "1.0.0",
+    "private": true,
+    "main": "player.js",
+    "scripts": {
+      "start": "node player.js"
+    },
+    "dependencies": {
+      "express": "^4.21.2"
+    }
+  }

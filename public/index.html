@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signage Player</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+
+      #app {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: black;
+      }
+
+      .slide {
+        width: 100%;
+        height: 100%;
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: black;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      img,
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: black;
+      }
+
+      .empty {
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        font-size: 24px;
+      }
+
+      .meta {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="meta" id="meta"></div>
+
+    <script>
+      let playlist = [];
+      let currentIndex = 0;
+      let currentTimer = null;
+      let currentVideo = null;
+      let currentManifestHash = null;
+
+      async function fetchPlaylist() {
+        const res = await fetch('/playlist.json', { cache: 'no-store' });
+        return res.json();
+      }
+
+      function clearPlayback() {
+        if (currentTimer) {
+          clearTimeout(currentTimer);
+          currentTimer = null;
+        }
+        if (currentVideo) {
+          currentVideo.pause();
+          currentVideo = null;
+        }
+      }
+
+      function updateMeta(text) {
+        document.getElementById('meta').textContent = text || '';
+      }
+
+      function renderEmpty(message) {
+        clearPlayback();
+        const app = document.getElementById('app');
+        app.innerHTML = `<div class="empty">${message}</div>`;
+      }
+
+      function playItem(index) {
+        if (!playlist.length) {
+          renderEmpty('No playable assets');
+          return;
+        }
+
+        clearPlayback();
+
+        const item = playlist[index];
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+
+        const slide = document.createElement('div');
+        slide.className = 'slide active';
+
+        const asset = item.asset;
+        updateMeta(`${asset.object_path} • ${asset.mime_type}`);
+
+        if (asset.mime_type.startsWith('image/')) {
+          const img = document.createElement('img');
+          img.src = asset.local_url;
+          img.alt = asset.object_path;
+          slide.appendChild(img);
+          app.appendChild(slide);
+
+          const durationMs = (item.duration_seconds || 10) * 1000;
+          currentTimer = setTimeout(nextItem, durationMs);
+          return;
+        }
+
+        if (asset.mime_type.startsWith('video/')) {
+          const video = document.createElement('video');
+          video.src = asset.local_url;
+          video.autoplay = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.controls = false;
+
+          video.onended = nextItem;
+          video.onerror = () => {
+            console.error('Video failed:', asset.local_url);
+            nextItem();
+          };
+
+          currentVideo = video;
+          slide.appendChild(video);
+          app.appendChild(slide);
+          return;
+        }
+
+        nextItem();
+      }
+
+      function nextItem() {
+        currentIndex = (currentIndex + 1) % playlist.length;
+        playItem(currentIndex);
+      }
+
+      async function reloadPlaylistIfChanged() {
+        try {
+          const data = await fetchPlaylist();
+          const hash = data.manifest_hash || null;
+          const items = data.items || [];
+
+          if (!hash || hash === currentManifestHash) return;
+
+          currentManifestHash = hash;
+          playlist = items;
+          currentIndex = 0;
+
+          if (!playlist.length) {
+            renderEmpty('Playlist empty');
+            return;
+          }
+
+          playItem(currentIndex);
+        } catch (err) {
+          console.error('Failed to reload playlist:', err);
+        }
+      }
+
+      async function init() {
+        await reloadPlaylistIfChanged();
+
+        if (!playlist.length) {
+          renderEmpty('Waiting for playlist...');
+        }
+
+        setInterval(reloadPlaylistIfChanged, 10000);
+      }
+
+      init();
+    </script>
+  </body>
+</html>
